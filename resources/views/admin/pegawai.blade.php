@@ -12,7 +12,9 @@
 
 @push('styles')
 <style>
-    /* ── Tabel & Layout ── */
+    /* ══════════════════════════════════════════════
+       TABEL & LAYOUT
+    ══════════════════════════════════════════════ */
     .table-card {
         border: none;
         border-radius: 14px;
@@ -20,11 +22,6 @@
         overflow: hidden;
     }
 
-    /*
-     * table-layout: auto  → browser ukur lebar tiap kolom dari kontennya.
-     * Jauh lebih aman daripada fixed ketika konten bervariasi panjangnya.
-     * Tidak perlu <colgroup> lebar eksplisit lagi.
-     */
     #tabelPegawai {
         table-layout: auto;
         width: 100%;
@@ -40,7 +37,6 @@
         text-align: center;
     }
 
-
     .table thead th {
         background: #f8fafc;
         font-size: 0.75rem;
@@ -50,7 +46,7 @@
         color: #64748b;
         border-bottom: 2px solid #e2e8f0;
         white-space: nowrap;
-        padding: 0.75rem 0.8rem;   /* dikurangi sedikit agar hemat ruang */
+        padding: 0.75rem 0.8rem;
         text-align: center;
     }
 
@@ -58,9 +54,9 @@
         font-size: 0.82rem;
         color: #334155;
         vertical-align: middle;
-        padding: 0.75rem 0.8rem;   /* selaras dengan thead */
+        padding: 0.75rem 0.8rem;
         border-color: #f1f5f9;
-        white-space: nowrap;       /* SEMUA sel tidak wrap — tidak ada pengecualian */
+        white-space: nowrap;
     }
 
     .table tbody tr {
@@ -71,7 +67,9 @@
         background: #f8fafc;
     }
 
-    /* ── Avatar: huruf (default) ── */
+    /* ══════════════════════════════════════════════
+       AVATAR
+    ══════════════════════════════════════════════ */
     .emp-avatar-sm {
         width: 32px; height: 32px;
         border-radius: 50%;
@@ -85,7 +83,6 @@
         flex-shrink: 0;
     }
 
-    /* ── Avatar: foto profil ── */
     .emp-avatar-img {
         width: 32px; height: 32px;
         border-radius: 50%;
@@ -94,6 +91,9 @@
         border: 2px solid #e2e8f0;
     }
 
+    /* ══════════════════════════════════════════════
+       BADGE STATUS
+    ══════════════════════════════════════════════ */
     .badge-status {
         font-size: 0.68rem;
         padding: 0.28rem 0.55rem;
@@ -102,6 +102,9 @@
         white-space: nowrap;
     }
 
+    /* ══════════════════════════════════════════════
+       FILTER BAR
+    ══════════════════════════════════════════════ */
     .filter-bar {
         background: #fff;
         border-radius: 12px;
@@ -143,44 +146,195 @@
         color: #fff;
     }
 
+    .btn-reset-filter {
+        background: #f1f5f9;
+        color: #64748b;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 0.45rem 0.75rem;
+        font-size: 0.83rem;
+        font-weight: 600;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        text-decoration: none;
+        transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-reset-filter:hover {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    /* ══════════════════════════════════════════════
+       TOMBOL AKSI
+    ══════════════════════════════════════════════ */
     .action-group {
         display: flex;
         align-items: center;
-        gap: 0.3rem;
+        gap: 0.25rem;
         justify-content: center;
     }
 
     .btn-aksi {
-        width: 28px; height: 28px;   /* sedikit lebih kecil agar kolom aksi muat */
-        border-radius: 7px;
+        position: relative;
+        width: 30px; height: 30px;
+        border-radius: 8px;
         border: none;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 0.78rem;
+        font-size: 0.8rem;
         cursor: pointer;
-        transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
         text-decoration: none;
         flex-shrink: 0;
+        overflow: hidden;
+        transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1),
+                    box-shadow 0.18s ease,
+                    filter 0.18s ease;
+    }
+
+    .btn-aksi::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(255,255,255,0);
+        transition: background 0.2s;
+        border-radius: inherit;
+    }
+
+    .btn-aksi:hover::after {
+        background: rgba(255,255,255,0.18);
     }
 
     .btn-aksi:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+        transform: translateY(-2px) scale(1.08);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
 
-    .btn-aksi:active { transform: translateY(0); }
+    .btn-aksi:active {
+        transform: translateY(0) scale(0.96);
+        box-shadow: none;
+    }
 
-    .btn-lihat  { background: #eff6ff; color: #3b82f6; }
-    .btn-lihat:hover  { background: #dbeafe; color: #2563eb; }
-    .btn-edit   { background: #fffbeb; color: #d97706; }
-    .btn-edit:hover   { background: #fef3c7; color: #b45309; }
-    .btn-hapus  { background: #fff1f2; color: #ef4444; }
-    .btn-hapus:hover  { background: #fee2e2; color: #dc2626; }
+    .btn-lihat {
+        background: linear-gradient(135deg, #3b82f6, #6366f1);
+        color: #fff;
+        box-shadow: 0 2px 6px rgba(59,130,246,0.35);
+    }
 
-    /* ══════════════════════════════════════════════════════
+    .btn-edit {
+        background: linear-gradient(135deg, #f59e0b, #f97316);
+        color: #fff;
+        box-shadow: 0 2px 6px rgba(245,158,11,0.35);
+    }
+
+    .btn-hapus {
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        color: #fff;
+        box-shadow: 0 2px 6px rgba(239,68,68,0.35);
+    }
+
+    .action-sep {
+        width: 1px;
+        height: 16px;
+        background: #e2e8f0;
+        flex-shrink: 0;
+    }
+
+    /* ══════════════════════════════════════════════
+       PAGINATION CUSTOM
+    ══════════════════════════════════════════════ */
+    .pagination-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1rem;
+        padding: 0.75rem 1rem;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    }
+
+    .pagination-info {
+        font-size: 0.8rem;
+        color: #64748b;
+        white-space: nowrap;
+    }
+
+    .pagination-info strong {
+        color: #1e293b;
+    }
+
+    .pg-nav {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .pg-btn {
+        min-width: 32px;
+        height: 32px;
+        padding: 0 0.5rem;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        background: #fff;
+        color: #475569;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: background 0.15s, color 0.15s, border-color 0.15s,
+                    transform 0.15s, box-shadow 0.15s;
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    .pg-btn:hover {
+        background: #f1f5f9;
+        border-color: #cbd5e1;
+        color: #1e293b;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .pg-btn.active {
+        background: linear-gradient(135deg, #1e3a5f, #1a8a6e);
+        border-color: transparent;
+        color: #fff;
+        box-shadow: 0 2px 8px rgba(26,138,110,0.4);
+        cursor: default;
+        transform: none;
+    }
+
+    .pg-btn.disabled,
+    .pg-btn[aria-disabled="true"] {
+        opacity: 0.38;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    .pg-ellipsis {
+        min-width: 32px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        color: #94a3b8;
+        letter-spacing: 2px;
+        user-select: none;
+    }
+
+    /* ══════════════════════════════════════════════
        MODAL KONFIRMASI HAPUS
-    ══════════════════════════════════════════════════════ */
+    ══════════════════════════════════════════════ */
     #hapusOverlay {
         position: fixed;
         inset: 0;
@@ -288,7 +442,7 @@
 
     .btn-hapus-confirm {
         flex: 1;
-        background: #ef4444;
+        background: linear-gradient(135deg, #ef4444, #dc2626);
         color: #fff;
         border: none;
         border-radius: 10px;
@@ -300,11 +454,12 @@
         align-items: center;
         justify-content: center;
         gap: 0.4rem;
-        transition: background 0.15s, transform 0.1s;
+        transition: filter 0.15s, transform 0.1s;
+        box-shadow: 0 2px 8px rgba(239,68,68,0.35);
     }
 
     .btn-hapus-confirm:hover {
-        background: #dc2626;
+        filter: brightness(1.08);
         transform: translateY(-1px);
     }
 
@@ -320,23 +475,47 @@
 
 @section('content')
 
+{{-- Flash Success --}}
+@if(session('success'))
+<div class="alert alert-success alert-dismissible fade show rounded-3 mb-3" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i>{{ session('success') }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+@endif
+
 {{-- Filter Bar --}}
-<div class="filter-bar">
+<form method="GET" action="{{ route('pegawai.index') }}" class="filter-bar" id="filterForm">
+
     <i class="bi bi-funnel text-secondary"></i>
-    <input type="text" id="searchInput" placeholder="Cari nama / jabatan..."
-           class="form-control" style="max-width:220px;">
-    <select id="filterStatus" class="form-select" style="max-width:160px;">
+
+    <input type="text"
+           name="search"
+           id="searchInput"
+           placeholder="Cari nama / jabatan / NIP..."
+           class="form-control"
+           style="max-width:220px;"
+           value="{{ request('search') }}"
+           autocomplete="off">
+
+    <select name="status" id="filterStatus" class="form-select" style="max-width:160px;">
         <option value="">Semua Status</option>
-        <option value="Tetap">Tetap</option>
-        <option value="Kontrak">Kontrak</option>
-        <option value="Magang">Magang</option>
-        <option value="Honorer">Honorer</option>
+        <option value="Tetap"   {{ request('status') === 'Tetap'   ? 'selected' : '' }}>Tetap</option>
+        <option value="Kontrak" {{ request('status') === 'Kontrak' ? 'selected' : '' }}>Kontrak</option>
+        <option value="Magang"  {{ request('status') === 'Magang'  ? 'selected' : '' }}>Magang</option>
+        <option value="Honorer" {{ request('status') === 'Honorer' ? 'selected' : '' }}>Honorer</option>
     </select>
-    <select id="filterAktif" class="form-select" style="max-width:150px;">
+
+    <select name="aktif" id="filterAktif" class="form-select" style="max-width:150px;">
         <option value="">Aktif & Non-Aktif</option>
-        <option value="1">Aktif</option>
-        <option value="0">Non-Aktif</option>
+        <option value="1" {{ request('aktif') === '1' ? 'selected' : '' }}>Aktif</option>
+        <option value="0" {{ request('aktif') === '0' ? 'selected' : '' }}>Non-Aktif</option>
     </select>
+
+    @if (request()->hasAny(['search', 'status', 'aktif']))
+        <a href="{{ route('pegawai.index') }}" class="btn-reset-filter">
+            <i class="bi bi-x-lg"></i> Reset
+        </a>
+    @endif
 
     <a href="{{ route('pegawai.create') }}" class="btn-tambah ms-auto">
         <i class="bi bi-plus-lg"></i> Tambah Pegawai
@@ -345,14 +524,13 @@
     <span class="text-muted small">
         Total: <strong>{{ $pegawai->total() }}</strong> pegawai
     </span>
-</div>
+
+</form>
 
 {{-- Tabel --}}
 <div class="card table-card">
     <div class="table-responsive">
         <table class="table mb-0" id="tabelPegawai">
-
-            {{-- Tidak perlu colgroup eksplisit — table-layout:auto urus sendiri --}}
 
             <thead>
                 <tr>
@@ -373,7 +551,6 @@
                     <tr>
                         <td class="text-muted">{{ $pegawai->firstItem() + $index }}</td>
 
-                        {{-- Avatar: foto jika ada, inisial jika tidak --}}
                         <td>
                             <div class="d-flex align-items-center gap-2">
                                 @if (!empty($p->foto) && Storage::disk('public')->exists($p->foto))
@@ -435,18 +612,20 @@
                                 <a href="{{ route('pegawai.show', $p->id) }}"
                                    class="btn-aksi btn-lihat"
                                    title="Lihat Detail">
-                                    <i class="bi bi-eye"></i>
+                                    <i class="bi bi-eye-fill"></i>
                                 </a>
+                                <span class="action-sep"></span>
                                 <a href="{{ route('pegawai.edit', $p->id) }}"
                                    class="btn-aksi btn-edit"
                                    title="Edit Pegawai">
-                                    <i class="bi bi-pencil"></i>
+                                    <i class="bi bi-pencil-fill"></i>
                                 </a>
+                                <span class="action-sep"></span>
                                 <button type="button"
                                         class="btn-aksi btn-hapus"
                                         title="Hapus Pegawai"
                                         onclick="konfirmasiHapus({{ $p->id }}, '{{ addslashes($p->nama_lengkap) }}')">
-                                    <i class="bi bi-trash3"></i>
+                                    <i class="bi bi-trash3-fill"></i>
                                 </button>
                             </div>
                         </td>
@@ -455,7 +634,11 @@
                     <tr>
                         <td colspan="9" class="text-center text-muted py-5">
                             <i class="bi bi-inbox fs-2 d-block mb-2"></i>
-                            Belum ada data pegawai.
+                            @if(request()->hasAny(['search', 'status', 'aktif']))
+                                Tidak ada pegawai yang sesuai filter.
+                            @else
+                                Belum ada data pegawai.
+                            @endif
                         </td>
                     </tr>
                 @endforelse
@@ -464,12 +647,92 @@
     </div>
 </div>
 
-{{-- Pagination --}}
-<div class="mt-3 d-flex justify-content-end">
-    {{ $pegawai->links('pagination::bootstrap-5') }}
-</div>
+{{-- ══════════════════════════════════════════════
+     PAGINATION CUSTOM — SMART WINDOWED
+════════════════════════════════════════════════ --}}
+@if($pegawai->lastPage() > 1)
+<div class="pagination-wrapper">
 
-{{-- Overlay Hapus --}}
+    <div class="pagination-info">
+        Menampilkan
+        <strong>{{ $pegawai->firstItem() }}</strong>–<strong>{{ $pegawai->lastItem() }}</strong>
+        dari <strong>{{ $pegawai->total() }}</strong> pegawai
+        &nbsp;·&nbsp; Halaman <strong>{{ $pegawai->currentPage() }}</strong> / {{ $pegawai->lastPage() }}
+    </div>
+
+    <nav class="pg-nav" aria-label="Navigasi halaman pegawai">
+
+        {{-- Prev --}}
+        @if($pegawai->onFirstPage())
+            <span class="pg-btn disabled" aria-disabled="true">
+                <i class="bi bi-chevron-left"></i>
+            </span>
+        @else
+            <a class="pg-btn"
+               href="{{ $pegawai->previousPageUrl() }}&{{ http_build_query(request()->except('page')) }}"
+               aria-label="Halaman sebelumnya">
+                <i class="bi bi-chevron-left"></i>
+            </a>
+        @endif
+
+        @php
+            $current  = $pegawai->currentPage();
+            $last     = $pegawai->lastPage();
+            $window   = 1;
+
+            $pages = collect();
+            $pages->push(1);
+            if ($last >= 2) $pages->push(2);
+
+            for ($i = max(3, $current - $window); $i <= min($last - 2, $current + $window); $i++) {
+                $pages->push($i);
+            }
+
+            if ($last >= 4) $pages->push($last - 1);
+            if ($last >= 3) $pages->push($last);
+
+            $pages = $pages->unique()->sort()->values();
+        @endphp
+
+        @php $prev = null; @endphp
+
+        @foreach($pages as $page)
+            @if($prev !== null && $page - $prev > 1)
+                <span class="pg-ellipsis">···</span>
+            @endif
+
+            @if($page === $current)
+                <span class="pg-btn active" aria-current="page">{{ $page }}</span>
+            @else
+                <a class="pg-btn"
+                   href="{{ $pegawai->url($page) }}&{{ http_build_query(request()->except('page')) }}"
+                   aria-label="Halaman {{ $page }}">{{ $page }}</a>
+            @endif
+
+            @php $prev = $page; @endphp
+        @endforeach
+
+        {{-- Next --}}
+        @if($pegawai->hasMorePages())
+            <a class="pg-btn"
+               href="{{ $pegawai->nextPageUrl() }}&{{ http_build_query(request()->except('page')) }}"
+               aria-label="Halaman berikutnya">
+                <i class="bi bi-chevron-right"></i>
+            </a>
+        @else
+            <span class="pg-btn disabled" aria-disabled="true">
+                <i class="bi bi-chevron-right"></i>
+            </span>
+        @endif
+
+    </nav>
+
+</div>
+@endif
+
+{{-- ══════════════════════════════════════════════
+     OVERLAY KONFIRMASI HAPUS
+════════════════════════════════════════════════ --}}
 <div id="hapusOverlay" role="dialog" aria-modal="true" aria-labelledby="hapusJudul">
     <div class="hapus-card">
         <div class="hapus-icon-ring" aria-hidden="true">
@@ -488,7 +751,7 @@
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="btn-hapus-confirm">
-                    <i class="bi bi-trash3"></i> Ya, Hapus
+                    <i class="bi bi-trash3-fill"></i> Ya, Hapus
                 </button>
             </form>
         </div>
@@ -499,56 +762,66 @@
 
 @push('scripts')
 <script>
-    const searchInput  = document.getElementById('searchInput');
-    const filterStatus = document.getElementById('filterStatus');
-    const filterAktif  = document.getElementById('filterAktif');
-    const rows         = document.querySelectorAll('#tabelPegawai tbody tr');
+    // ── Auto-submit saat select berubah ──
+    ['filterStatus', 'filterAktif'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('change', function () {
+                document.getElementById('filterForm').submit();
+            });
+        }
+    });
 
-    function filterTable() {
-        const search = searchInput.value.toLowerCase();
-        const status = filterStatus.value.toLowerCase();
-        const aktif  = filterAktif.value;
-
-        rows.forEach(row => {
-            const text       = row.innerText.toLowerCase();
-            const statusCell = row.cells[5]?.innerText.trim().toLowerCase() ?? '';
-            const aktifCell  = row.cells[6]?.innerText.trim().toLowerCase() ?? '';
-
-            const matchSearch = text.includes(search);
-            const matchStatus = !status || statusCell.includes(status);
-            const matchAktif  = aktif === ''
-                || (aktif === '1' && aktifCell === 'aktif')
-                || (aktif === '0' && aktifCell === 'non-aktif');
-
-            row.style.display = (matchSearch && matchStatus && matchAktif) ? '' : 'none';
+    // ── Debounce search input (400ms) ──
+    var debounceTimer;
+    var searchInput = document.getElementById('searchInput');
+    if (searchInput) {
+        searchInput.addEventListener('input', function () {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(function () {
+                document.getElementById('filterForm').submit();
+            }, 400);
         });
     }
 
-    searchInput.addEventListener('input', filterTable);
-    filterStatus.addEventListener('change', filterTable);
-    filterAktif.addEventListener('change', filterTable);
+    // ── Helper: selalu ambil elemen overlay segar dari DOM ──
+    function getOverlay() {
+        return document.getElementById('hapusOverlay');
+    }
 
-    const overlay = document.getElementById('hapusOverlay');
+    // ── Handler penutup (didefinisikan di scope global agar bisa di-removeEventListener) ──
+    function tutupJikaLuar(e) {
+        if (e.target === getOverlay()) tutupHapus();
+    }
 
+    function tutupJikaEscape(e) {
+        if (e.key === 'Escape') tutupHapus();
+    }
+
+    // ── Buka modal hapus ──
     function konfirmasiHapus(id, nama) {
+        var overlay = getOverlay();
         document.getElementById('hapusNamaTarget').textContent = nama;
-        document.getElementById('formHapus').action = `{{ url('pegawai') }}/${id}`;
+        document.getElementById('formHapus').action = '{{ url("pegawai") }}/' + id;
         overlay.classList.add('aktif');
         overlay.addEventListener('click', tutupJikaLuar);
         document.addEventListener('keydown', tutupJikaEscape);
     }
 
+    // ── Tutup modal hapus ──
     function tutupHapus() {
+        var overlay = getOverlay();
         overlay.classList.remove('aktif');
         overlay.removeEventListener('click', tutupJikaLuar);
         document.removeEventListener('keydown', tutupJikaEscape);
     }
 
-    function tutupJikaLuar(e) { if (e.target === overlay) tutupHapus(); }
-    function tutupJikaEscape(e) { if (e.key === 'Escape') tutupHapus(); }
-
-    new MutationObserver(() => {
-        document.body.style.overflow = overlay.classList.contains('aktif') ? 'hidden' : '';
-    }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
+    // ── Kunci scroll body saat overlay terbuka ──
+    new MutationObserver(function () {
+        document.body.style.overflow = getOverlay().classList.contains('aktif') ? 'hidden' : '';
+    }).observe(document.getElementById('hapusOverlay'), {
+        attributes: true,
+        attributeFilter: ['class']
+    });
 </script>
 @endpush

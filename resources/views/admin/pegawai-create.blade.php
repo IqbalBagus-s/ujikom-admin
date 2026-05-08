@@ -61,7 +61,6 @@
         border-color: #ef4444;
     }
 
-    /* Readonly usia — tampilan berbeda agar jelas ini auto-hitung */
     .form-control[readonly] {
         background: #f8fafc;
         color: #64748b;
@@ -140,6 +139,7 @@
 
         <div class="row g-3">
 
+            {{-- nip → string NOT NULL unique → WAJIB --}}
             <div class="col-md-4">
                 <label class="form-label">
                     NIP <span class="required-mark">*</span>
@@ -147,12 +147,15 @@
                 <input type="text" name="nip"
                        value="{{ old('nip') }}"
                        class="form-control @error('nip') is-invalid @enderror"
-                       placeholder="Nomor Induk Pegawai">
+                       placeholder="Nomor Induk Pegawai"
+                       maxlength="20"
+                       required>
                 @error('nip')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
 
+            {{-- nama_lengkap → string(100) NOT NULL → WAJIB --}}
             <div class="col-md-8">
                 <label class="form-label">
                     Nama Lengkap <span class="required-mark">*</span>
@@ -160,12 +163,15 @@
                 <input type="text" name="nama_lengkap"
                        value="{{ old('nama_lengkap') }}"
                        class="form-control @error('nama_lengkap') is-invalid @enderror"
-                       placeholder="Nama lengkap sesuai KTP" required>
+                       placeholder="Nama lengkap sesuai KTP"
+                       maxlength="100"
+                       required>
                 @error('nama_lengkap')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
 
+            {{-- tempat_lahir → string(50) NOT NULL → WAJIB --}}
             <div class="col-md-4">
                 <label class="form-label">
                     Tempat Lahir <span class="required-mark">*</span>
@@ -173,13 +179,15 @@
                 <input type="text" name="tempat_lahir"
                        value="{{ old('tempat_lahir') }}"
                        class="form-control @error('tempat_lahir') is-invalid @enderror"
-                       placeholder="Kota kelahiran" required>
+                       placeholder="Kota kelahiran"
+                       maxlength="50"
+                       required>
                 @error('tempat_lahir')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
 
-            {{-- Tanggal lahir + usia (auto-hitung, readonly) dalam satu baris --}}
+            {{-- tanggal_lahir → date NOT NULL → WAJIB --}}
             <div class="col-md-4">
                 <label class="form-label">
                     Tanggal Lahir <span class="required-mark">*</span>
@@ -194,14 +202,9 @@
                 @enderror
             </div>
 
+            {{-- usia → dihitung otomatis JS, tidak dikirim lewat form --}}
             <div class="col-md-4">
                 <label class="form-label">Usia</label>
-                {{--
-                    Field ini readonly — nilai dihitung otomatis via JavaScript
-                    saat tanggal_lahir diisi. Di sisi server, usia TIDAK dikirim
-                    lewat form (tidak ada name=usia) karena sudah dihitung oleh
-                    model event (booted) saat creating.
-                --}}
                 <input type="text" id="usiaDisplay"
                        class="form-control"
                        placeholder="Otomatis terisi"
@@ -212,6 +215,7 @@
                 </div>
             </div>
 
+            {{-- jenis_kelamin → enum NOT NULL → WAJIB --}}
             <div class="col-md-4">
                 <label class="form-label">
                     Jenis Kelamin <span class="required-mark">*</span>
@@ -228,10 +232,14 @@
                 @enderror
             </div>
 
+            {{-- agama → enum NOT NULL (tanpa default di migration) → WAJIB --}}
             <div class="col-md-4">
-                <label class="form-label">Agama</label>
+                <label class="form-label">
+                    Agama <span class="required-mark">*</span>
+                </label>
                 <select name="agama"
-                        class="form-select @error('agama') is-invalid @enderror">
+                        class="form-select @error('agama') is-invalid @enderror"
+                        required>
                     <option value="">-- Pilih --</option>
                     @foreach(['Islam', 'Kristen', 'Katolik', 'Hindu', 'Buddha', 'Konghucu'] as $agama)
                         <option value="{{ $agama }}"
@@ -245,12 +253,13 @@
                 @enderror
             </div>
 
+            {{-- status_pernikahan → enum default('Belum Menikah') → opsional --}}
             <div class="col-md-4">
                 <label class="form-label">Status Pernikahan</label>
                 <select name="status_pernikahan"
                         class="form-select @error('status_pernikahan') is-invalid @enderror">
                     <option value="">-- Pilih --</option>
-                    @foreach(['Belum Menikah', 'Menikah', 'Cerai Hidup', 'Cerai Mati'] as $sp)
+                    @foreach(['Belum Menikah', 'Menikah', 'Cerai'] as $sp)
                         <option value="{{ $sp }}"
                             {{ old('status_pernikahan') === $sp ? 'selected' : '' }}>
                             {{ $sp }}
@@ -262,39 +271,46 @@
                 @enderror
             </div>
 
+            {{-- no_ktp → nullable unique → opsional --}}
             <div class="col-md-4">
                 <label class="form-label">No. KTP</label>
                 <input type="text" name="no_ktp"
                        value="{{ old('no_ktp') }}"
                        class="form-control @error('no_ktp') is-invalid @enderror"
-                       placeholder="16 digit NIK" maxlength="16">
+                       placeholder="16 digit NIK"
+                       maxlength="20">
                 @error('no_ktp')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
 
+            {{-- no_telpon → nullable → opsional --}}
             <div class="col-md-4">
                 <label class="form-label">No. Telepon</label>
                 <input type="text" name="no_telpon"
                        value="{{ old('no_telpon') }}"
                        class="form-control @error('no_telpon') is-invalid @enderror"
-                       placeholder="08xxxxxxxxxx">
+                       placeholder="08xxxxxxxxxx"
+                       maxlength="20">
                 @error('no_telpon')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
 
+            {{-- email → nullable unique → opsional --}}
             <div class="col-md-4">
                 <label class="form-label">Email</label>
                 <input type="email" name="email"
                        value="{{ old('email') }}"
                        class="form-control @error('email') is-invalid @enderror"
-                       placeholder="email@domain.com">
+                       placeholder="email@domain.com"
+                       maxlength="100">
                 @error('email')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
 
+            {{-- alamat → text nullable → opsional --}}
             <div class="col-12">
                 <label class="form-label">Alamat</label>
                 <textarea name="alamat" rows="2"
@@ -318,10 +334,14 @@
 
         <div class="row g-3">
 
+            {{-- pendidikan_terakhir → enum NOT NULL (tanpa default) → WAJIB --}}
             <div class="col-md-3">
-                <label class="form-label">Pendidikan Terakhir</label>
+                <label class="form-label">
+                    Pendidikan Terakhir <span class="required-mark">*</span>
+                </label>
                 <select name="pendidikan_terakhir"
-                        class="form-select @error('pendidikan_terakhir') is-invalid @enderror">
+                        class="form-select @error('pendidikan_terakhir') is-invalid @enderror"
+                        required>
                     <option value="">-- Pilih --</option>
                     @foreach(['SD', 'SMP', 'SMA/SMK', 'D1', 'D2', 'D3', 'D4', 'S1', 'S2', 'S3'] as $pend)
                         <option value="{{ $pend }}"
@@ -335,28 +355,33 @@
                 @enderror
             </div>
 
+            {{-- jurusan → nullable → opsional --}}
             <div class="col-md-3">
                 <label class="form-label">Jurusan / Prodi</label>
                 <input type="text" name="jurusan"
                        value="{{ old('jurusan') }}"
                        class="form-control @error('jurusan') is-invalid @enderror"
-                       placeholder="Nama jurusan">
+                       placeholder="Nama jurusan"
+                       maxlength="100">
                 @error('jurusan')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
 
+            {{-- nama_institusi → nullable → opsional --}}
             <div class="col-md-4">
                 <label class="form-label">Nama Institusi</label>
                 <input type="text" name="nama_institusi"
                        value="{{ old('nama_institusi') }}"
                        class="form-control @error('nama_institusi') is-invalid @enderror"
-                       placeholder="Universitas / Sekolah">
+                       placeholder="Universitas / Sekolah"
+                       maxlength="150">
                 @error('nama_institusi')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
 
+            {{-- tahun_lulus → year nullable → opsional --}}
             <div class="col-md-2">
                 <label class="form-label">Tahun Lulus</label>
                 <input type="number" name="tahun_lulus"
@@ -382,6 +407,7 @@
 
         <div class="row g-3">
 
+            {{-- jabatan → string(100) NOT NULL → WAJIB --}}
             <div class="col-md-4">
                 <label class="form-label">
                     Jabatan <span class="required-mark">*</span>
@@ -389,34 +415,41 @@
                 <input type="text" name="jabatan"
                        value="{{ old('jabatan') }}"
                        class="form-control @error('jabatan') is-invalid @enderror"
-                       placeholder="Jabatan / posisi" required>
+                       placeholder="Jabatan / posisi"
+                       maxlength="100"
+                       required>
                 @error('jabatan')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
 
+            {{-- departemen → nullable → opsional --}}
             <div class="col-md-4">
                 <label class="form-label">Departemen</label>
                 <input type="text" name="departemen"
                        value="{{ old('departemen') }}"
                        class="form-control @error('departemen') is-invalid @enderror"
-                       placeholder="Nama departemen">
+                       placeholder="Nama departemen"
+                       maxlength="100">
                 @error('departemen')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
 
+            {{-- divisi → nullable → opsional --}}
             <div class="col-md-4">
                 <label class="form-label">Divisi</label>
                 <input type="text" name="divisi"
                        value="{{ old('divisi') }}"
                        class="form-control @error('divisi') is-invalid @enderror"
-                       placeholder="Nama divisi">
+                       placeholder="Nama divisi"
+                       maxlength="100">
                 @error('divisi')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
 
+            {{-- tanggal_masuk → date NOT NULL → WAJIB --}}
             <div class="col-md-4">
                 <label class="form-label">
                     Tanggal Masuk <span class="required-mark">*</span>
@@ -430,6 +463,7 @@
                 @enderror
             </div>
 
+            {{-- status_kepegawaian → enum default('Tetap') NOT NULL → WAJIB --}}
             <div class="col-md-4">
                 <label class="form-label">
                     Status Kepegawaian <span class="required-mark">*</span>
@@ -438,7 +472,7 @@
                         class="form-select @error('status_kepegawaian') is-invalid @enderror"
                         required>
                     <option value="">-- Pilih --</option>
-                    @foreach(['Tetap', 'Kontrak', 'Magang', 'Honorer'] as $sk)
+                    @foreach(['Tetap', 'Kontrak', 'Magang'] as $sk)
                         <option value="{{ $sk }}"
                             {{ old('status_kepegawaian') === $sk ? 'selected' : '' }}>
                             {{ $sk }}
@@ -450,6 +484,7 @@
                 @enderror
             </div>
 
+            {{-- tanggal_berakhir_kontrak → date nullable → opsional (muncul kondisional) --}}
             <div class="col-md-4" id="wrapperTglKontrak"
                  style="display:{{ in_array(old('status_kepegawaian'), ['Kontrak','Magang']) ? 'block' : 'none' }};">
                 <label class="form-label">Tanggal Berakhir Kontrak</label>
@@ -461,6 +496,7 @@
                 @enderror
             </div>
 
+            {{-- gaji_pokok → decimal nullable → opsional --}}
             <div class="col-md-4">
                 <label class="form-label">Gaji Pokok (Rp)</label>
                 <input type="number" name="gaji_pokok"
@@ -485,6 +521,7 @@
 
         <div class="row g-3">
 
+            {{-- foto → string nullable → opsional --}}
             <div class="col-md-5">
                 <label class="form-label">Foto Pegawai</label>
                 <input type="file" name="foto" accept="image/jpeg,image/png"
@@ -506,6 +543,7 @@
                      style="width:80px;height:80px;object-fit:cover;border-radius:50%;border:2px solid #e2e8f0;display:none;">
             </div>
 
+            {{-- is_aktif → boolean default(true) → opsional --}}
             <div class="col-md-4 d-flex flex-column justify-content-center">
                 <label class="form-label">Status Aktif</label>
                 <div class="form-check form-switch mt-1">

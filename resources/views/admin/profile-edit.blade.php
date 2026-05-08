@@ -15,13 +15,11 @@
 
 @push('styles')
 <style>
-    /* ── Wrapper ── */
     .edit-wrapper {
         width: 100%;
         max-width: 100%;
     }
 
-    /* ── Two-column layout ── */
     .edit-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -35,9 +33,6 @@
         gap: 1.25rem;
     }
 
-
-
-    /* ── Card ── */
     .edit-card {
         background: #fff;
         border-radius: 14px;
@@ -50,7 +45,6 @@
         margin-bottom: 0;
     }
 
-    /* ── Card Header ── */
     .card-section-header {
         display: flex;
         align-items: center;
@@ -72,7 +66,6 @@
 
     .card-section-icon.navy  { background: #eff6ff; color: #1e3a5f; }
     .card-section-icon.teal  { background: #f0fdf4; color: #1a8a6e; }
-    .card-section-icon.amber { background: #fffbeb; color: #d97706; }
 
     .card-section-title {
         font-size: 0.82rem;
@@ -83,12 +76,10 @@
         margin: 0;
     }
 
-    /* ── Card Body ── */
     .card-section-body {
         padding: 1.4rem 1.5rem;
     }
 
-    /* ── Form Elements ── */
     .form-label-custom {
         font-size: 0.75rem;
         font-weight: 700;
@@ -114,7 +105,6 @@
         transition: border-color 0.15s, box-shadow 0.15s;
         background: #fff;
         outline: none;
-        /* FIX: pastikan box-sizing agar width 100% tidak overflow */
         box-sizing: border-box;
     }
 
@@ -146,7 +136,6 @@
         margin-top: 0.3rem;
     }
 
-    /* ── Foto Preview ── */
     .foto-area {
         display: flex;
         align-items: center;
@@ -184,89 +173,19 @@
 
     .foto-right {
         flex: 1;
-        min-width: 0; /* FIX: cegah overflow flex child */
+        min-width: 0;
     }
 
     .foto-right .form-label-custom {
         margin-bottom: 0.5rem;
     }
 
-    /* ── Toggle Switch is_aktif ── */
-    .toggle-wrap {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        background: #f8fafc;
-        border: 1.5px solid #e2e8f0;
-        border-radius: 10px;
-        padding: 0.85rem 1rem;
-    }
-
-    .toggle-info p {
-        margin: 0;
-        font-size: 0.85rem;
-        font-weight: 600;
-        color: #1e293b;
-    }
-
-    .toggle-info span {
-        font-size: 0.75rem;
-        color: #94a3b8;
-    }
-
-    /* Custom switch */
-    .custom-switch {
-        position: relative;
-        width: 46px;
-        height: 26px;
-        flex-shrink: 0;
-    }
-
-    .custom-switch input {
-        opacity: 0;
-        width: 0;
-        height: 0;
-        position: absolute;
-    }
-
-    .switch-slider {
-        position: absolute;
-        inset: 0;
-        background: #cbd5e1;
-        border-radius: 99px;
-        cursor: pointer;
-        transition: background 0.2s;
-    }
-
-    .switch-slider::before {
-        content: '';
-        position: absolute;
-        width: 20px;
-        height: 20px;
-        left: 3px;
-        top: 3px;
-        background: #fff;
-        border-radius: 50%;
-        transition: transform 0.2s;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.15);
-    }
-
-    .custom-switch input:checked + .switch-slider {
-        background: #1a8a6e;
-    }
-
-    .custom-switch input:checked + .switch-slider::before {
-        transform: translateX(20px);
-    }
-
-    /* ── Password strength indicator ── */
     .password-strength {
         height: 3px;
         border-radius: 99px;
         background: #e2e8f0;
         margin-top: 0.5rem;
         overflow: hidden;
-        /* FIX: pastikan bar ini tidak collapse */
         width: 100%;
         display: block;
     }
@@ -287,16 +206,14 @@
         display: block;
     }
 
-    /* ── Input dengan ikon toggle password ── */
     .input-password-wrap {
         position: relative;
-        /* FIX: tambahkan width 100% dan display block */
         width: 100%;
         display: block;
     }
 
     .input-password-wrap .form-control-custom {
-        padding-right: 2.75rem; /* FIX: sedikit lebih besar agar teks tidak tertutup ikon */
+        padding-right: 2.75rem;
     }
 
     .btn-toggle-pw {
@@ -316,7 +233,6 @@
 
     .btn-toggle-pw:hover { color: #475569; }
 
-    /* ── Tombol aksi ── */
     .action-bar {
         display: flex;
         align-items: center;
@@ -359,16 +275,10 @@
 
     .btn-batal:hover { background: #e2e8f0; color: #334155; }
 
-    /* ══════════════════════════════════════════════════════
-       FIX UTAMA — Grid password
-       Problem: .row-gap.col-2 di dalam .card-section-body
-       tidak memiliki width eksplisit, menyebabkan kolom
-       terkompres karena konten overflow.
-    ══════════════════════════════════════════════════════ */
     .row-gap {
         display: grid;
         gap: 1rem;
-        width: 100%; /* FIX: pastikan grid mengisi lebar penuh */
+        width: 100%;
         box-sizing: border-box;
     }
 
@@ -376,19 +286,16 @@
         grid-template-columns: 1fr 1fr;
     }
 
-    /* FIX: Pastikan setiap cell grid tidak overflow */
     .row-gap > * {
         min-width: 0;
         width: 100%;
     }
 
-    /* ── Password section wrapper — tambahkan ini ── */
     .password-field-wrapper {
         width: 100%;
         min-width: 0;
     }
 
-    /* ── Password Requirements Checklist ── */
     .pw-requirements {
         margin-top: 1.25rem;
         background: #f8fafc;
@@ -463,263 +370,216 @@
     @csrf
     @method('PUT')
 
-    {{-- ══ GRID DUA KOLOM ══ --}}
     <div class="edit-grid">
 
         {{-- Kolom Kiri: Foto Profil + Informasi Akun --}}
         <div class="edit-col">
-    {{-- ══════════════════════════════════════════════
-         KARTU 1 — FOTO PROFIL
-    ══════════════════════════════════════════════ --}}
-    <div class="edit-card">
-        <div class="card-section-header">
-            <div class="card-section-icon teal">
-                <i class="bi bi-image-fill"></i>
-            </div>
-            <h6 class="card-section-title">Foto Profil</h6>
-        </div>
-        <div class="card-section-body">
-            <div class="foto-area">
-                {{-- Preview lingkaran --}}
-                <div class="foto-circle" id="fotoCircle">
-                    @if($admin->foto)
-                        <img src="{{ Storage::url($admin->foto) }}"
-                             alt="Foto Profil"
-                             id="fotoPreviewImg">
-                        <span class="foto-initials d-none" id="fotoInitials">
-                            {{ strtoupper(substr($admin->nama_lengkap, 0, 1)) }}
-                        </span>
-                    @else
-                        <img src="" alt="" id="fotoPreviewImg" style="display:none;">
-                        <span class="foto-initials" id="fotoInitials">
-                            {{ strtoupper(substr($admin->nama_lengkap, 0, 1)) }}
-                        </span>
-                    @endif
-                </div>
 
-                {{-- Input file --}}
-                <div class="foto-right">
-                    <label class="form-label-custom" for="foto">Unggah Foto Baru</label>
-                    <input type="file"
-                           name="foto"
-                           id="foto"
-                           class="form-control-custom @error('foto') is-invalid @enderror"
-                           accept=".jpg,.jpeg,.png"
-                           style="padding: 0.45rem 0.9rem;">
-                    <div class="field-hint">
-                        <i class="bi bi-info-circle me-1"></i>
-                        Format JPG / PNG · Maks. 2 MB · Biarkan kosong jika tidak ingin mengubah foto.
+            {{-- KARTU 1 — FOTO PROFIL --}}
+            <div class="edit-card">
+                <div class="card-section-header">
+                    <div class="card-section-icon teal">
+                        <i class="bi bi-image-fill"></i>
                     </div>
-                    @error('foto')
-                        <div class="invalid-msg">
-                            <i class="bi bi-exclamation-circle-fill"></i> {{ $message }}
+                    <h6 class="card-section-title">Foto Profil</h6>
+                </div>
+                <div class="card-section-body">
+                    <div class="foto-area">
+                        <div class="foto-circle" id="fotoCircle">
+                            @if($admin->foto)
+                                <img src="{{ Storage::url($admin->foto) }}"
+                                     alt="Foto Profil"
+                                     id="fotoPreviewImg">
+                                <span class="foto-initials d-none" id="fotoInitials">
+                                    {{ strtoupper(substr($admin->nama_lengkap, 0, 1)) }}
+                                </span>
+                            @else
+                                <img src="" alt="" id="fotoPreviewImg" style="display:none;">
+                                <span class="foto-initials" id="fotoInitials">
+                                    {{ strtoupper(substr($admin->nama_lengkap, 0, 1)) }}
+                                </span>
+                            @endif
                         </div>
-                    @enderror
+
+                        <div class="foto-right">
+                            <label class="form-label-custom" for="foto">Unggah Foto Baru</label>
+                            <input type="file"
+                                   name="foto"
+                                   id="foto"
+                                   class="form-control-custom @error('foto') is-invalid @enderror"
+                                   accept=".jpg,.jpeg,.png"
+                                   style="padding: 0.45rem 0.9rem;">
+                            <div class="field-hint">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Format JPG / PNG · Maks. 2 MB · Biarkan kosong jika tidak ingin mengubah foto.
+                            </div>
+                            @error('foto')
+                                <div class="invalid-msg">
+                                    <i class="bi bi-exclamation-circle-fill"></i> {{ $message }}
+                                </div>
+                            @enderror
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </div>
 
-    {{-- ══════════════════════════════════════════════
-         KARTU 2 — INFORMASI AKUN
-    ══════════════════════════════════════════════ --}}
-    <div class="edit-card">
-        <div class="card-section-header">
-            <div class="card-section-icon navy">
-                <i class="bi bi-person-fill"></i>
-            </div>
-            <h6 class="card-section-title">Informasi Akun</h6>
-        </div>
-        <div class="card-section-body">
-            <div class="row-gap">
-
-                {{-- Nama Lengkap --}}
-                <div>
-                    <label class="form-label-custom" for="nama_lengkap">
-                        Nama Lengkap <span class="required-star">*</span>
-                    </label>
-                    <input type="text"
-                           name="nama_lengkap"
-                           id="nama_lengkap"
-                           class="form-control-custom @error('nama_lengkap') is-invalid @enderror"
-                           value="{{ old('nama_lengkap', $admin->nama_lengkap) }}"
-                           maxlength="100"
-                           required
-                           placeholder="Masukkan nama lengkap">
-                    @error('nama_lengkap')
-                        <div class="invalid-msg">
-                            <i class="bi bi-exclamation-circle-fill"></i> {{ $message }}
-                        </div>
-                    @enderror
+            {{-- KARTU 2 — INFORMASI AKUN --}}
+            <div class="edit-card">
+                <div class="card-section-header">
+                    <div class="card-section-icon navy">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    <h6 class="card-section-title">Informasi Akun</h6>
                 </div>
+                <div class="card-section-body">
+                    <div class="row-gap">
 
-                {{-- Email --}}
-                <div>
-                    <label class="form-label-custom" for="email">
-                        Email <span class="required-star">*</span>
-                    </label>
-                    <input type="email"
-                           name="email"
-                           id="email"
-                           class="form-control-custom @error('email') is-invalid @enderror"
-                           value="{{ old('email', $admin->email) }}"
-                           maxlength="100"
-                           required
-                           placeholder="contoh@email.com">
-                    @error('email')
-                        <div class="invalid-msg">
-                            <i class="bi bi-exclamation-circle-fill"></i> {{ $message }}
+                        <div>
+                            <label class="form-label-custom" for="nama_lengkap">
+                                Nama Lengkap <span class="required-star">*</span>
+                            </label>
+                            <input type="text"
+                                   name="nama_lengkap"
+                                   id="nama_lengkap"
+                                   class="form-control-custom @error('nama_lengkap') is-invalid @enderror"
+                                   value="{{ old('nama_lengkap', $admin->nama_lengkap) }}"
+                                   maxlength="100"
+                                   required
+                                   placeholder="Masukkan nama lengkap">
+                            @error('nama_lengkap')
+                                <div class="invalid-msg">
+                                    <i class="bi bi-exclamation-circle-fill"></i> {{ $message }}
+                                </div>
+                            @enderror
                         </div>
-                    @enderror
+
+                        <div>
+                            <label class="form-label-custom" for="email">
+                                Email <span class="required-star">*</span>
+                            </label>
+                            <input type="email"
+                                   name="email"
+                                   id="email"
+                                   class="form-control-custom @error('email') is-invalid @enderror"
+                                   value="{{ old('email', $admin->email) }}"
+                                   maxlength="100"
+                                   required
+                                   placeholder="contoh@email.com">
+                            @error('email')
+                                <div class="invalid-msg">
+                                    <i class="bi bi-exclamation-circle-fill"></i> {{ $message }}
+                                </div>
+                            @enderror
+                        </div>
+
+                    </div>
                 </div>
-
             </div>
-        </div>
-    </div>
-        </div>
 
-        {{-- Kolom Kanan: Status Akun + Ganti Password --}}
+        </div>{{-- /edit-col kiri --}}
+
+        {{-- Kolom Kanan: Ganti Password --}}
         <div class="edit-col">
-    {{-- ══════════════════════════════════════════════
-         KARTU 3 — STATUS AKUN
-    ══════════════════════════════════════════════ --}}
-    {{-- <div class="edit-card">
-        <div class="card-section-header">
-            <div class="card-section-icon amber">
-                <i class="bi bi-shield-check-fill"></i>
-            </div>
-            <h6 class="card-section-title">Status Akun</h6>
-        </div>
-        <div class="card-section-body">
-            <div class="toggle-wrap">
-                <div class="toggle-info">
-                    <p>Akun Aktif</p>
-                    <span>Nonaktifkan jika admin ini tidak boleh login ke sistem.</span>
+
+            {{-- KARTU 3 — GANTI PASSWORD --}}
+            <div class="edit-card">
+                <div class="card-section-header">
+                    <div class="card-section-icon navy">
+                        <i class="bi bi-key-fill"></i>
+                    </div>
+                    <h6 class="card-section-title">Ganti Password</h6>
                 </div>
-                <label class="custom-switch" aria-label="Toggle status aktif">
-                    <input type="checkbox"
-                           name="is_aktif"
-                           id="isAktif"
-                           value="1"
-                           {{ old('is_aktif', $admin->is_aktif) ? 'checked' : '' }}>
-                    <span class="switch-slider"></span>
-                </label>
-            </div>
-        </div>
-    </div> --}}
+                <div class="card-section-body">
 
-    {{-- ══════════════════════════════════════════════
-         KARTU 4 — GANTI PASSWORD
-         FIX: Struktur diubah — dua kolom password
-         kini menggunakan div wrapper eksplisit dengan
-         class password-field-wrapper agar grid berfungsi
-         benar dan input tidak terpotong.
-    ══════════════════════════════════════════════ --}}
-    <div class="edit-card">
-        <div class="card-section-header">
-            <div class="card-section-icon navy">
-                <i class="bi bi-key-fill"></i>
-            </div>
-            <h6 class="card-section-title">Ganti Password</h6>
-        </div>
-        <div class="card-section-body">
-
-            <div class="field-hint mb-3" style="font-size:0.78rem;color:#64748b;">
-                <i class="bi bi-info-circle me-1" style="color:#1a8a6e;"></i>
-                Biarkan kedua kolom di bawah <strong>kosong</strong> jika tidak ingin mengubah password.
-            </div>
-
-            {{-- FIX: grid wrapper dengan min-width: 0 pada setiap cell --}}
-            <div class="row-gap col-2">
-
-                {{-- Password Baru --}}
-                <div class="password-field-wrapper">
-                    <label class="form-label-custom" for="password">Password Baru</label>
-                    <div class="input-password-wrap">
-                        <input type="password"
-                               name="password"
-                               id="password"
-                               class="form-control-custom @error('password') is-invalid @enderror"
-                               placeholder="Min. 8 karakter"
-                               autocomplete="new-password">
-                        <button type="button"
-                                class="btn-toggle-pw"
-                                aria-label="Tampilkan password"
-                                data-target="password">
-                            <i class="bi bi-eye" id="iconPw"></i>
-                        </button>
+                    <div class="field-hint mb-3" style="font-size:0.78rem;color:#64748b;">
+                        <i class="bi bi-info-circle me-1" style="color:#1a8a6e;"></i>
+                        Biarkan kedua kolom di bawah <strong>kosong</strong> jika tidak ingin mengubah password.
                     </div>
-                    {{-- Strength bar --}}
-                    <div class="password-strength">
-                        <div class="password-strength-bar" id="strengthBar"></div>
-                    </div>
-                    <div class="strength-label" id="strengthLabel"></div>
-                    @error('password')
-                        <div class="invalid-msg">
-                            <i class="bi bi-exclamation-circle-fill"></i> {{ $message }}
+
+                    <div class="row-gap col-2">
+
+                        <div class="password-field-wrapper">
+                            <label class="form-label-custom" for="password">Password Baru</label>
+                            <div class="input-password-wrap">
+                                <input type="password"
+                                       name="password"
+                                       id="password"
+                                       class="form-control-custom @error('password') is-invalid @enderror"
+                                       placeholder="Min. 8 karakter"
+                                       autocomplete="new-password">
+                                <button type="button"
+                                        class="btn-toggle-pw"
+                                        aria-label="Tampilkan password"
+                                        data-target="password">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength">
+                                <div class="password-strength-bar" id="strengthBar"></div>
+                            </div>
+                            <div class="strength-label" id="strengthLabel"></div>
+                            @error('password')
+                                <div class="invalid-msg">
+                                    <i class="bi bi-exclamation-circle-fill"></i> {{ $message }}
+                                </div>
+                            @enderror
                         </div>
-                    @enderror
-                </div>
 
-                {{-- Konfirmasi Password --}}
-                <div class="password-field-wrapper">
-                    <label class="form-label-custom" for="password_confirmation">
-                        Konfirmasi Password
-                    </label>
-                    <div class="input-password-wrap">
-                        <input type="password"
-                               name="password_confirmation"
-                               id="password_confirmation"
-                               class="form-control-custom"
-                               placeholder="Ulangi password baru"
-                               autocomplete="new-password">
-                        <button type="button"
-                                class="btn-toggle-pw"
-                                aria-label="Tampilkan konfirmasi"
-                                data-target="password_confirmation">
-                            <i class="bi bi-eye" id="iconPwConfirm"></i>
-                        </button>
+                        <div class="password-field-wrapper">
+                            <label class="form-label-custom" for="password_confirmation">
+                                Konfirmasi Password
+                            </label>
+                            <div class="input-password-wrap">
+                                <input type="password"
+                                       name="password_confirmation"
+                                       id="password_confirmation"
+                                       class="form-control-custom"
+                                       placeholder="Ulangi password baru"
+                                       autocomplete="new-password">
+                                <button type="button"
+                                        class="btn-toggle-pw"
+                                        aria-label="Tampilkan konfirmasi"
+                                        data-target="password_confirmation">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                            <div class="field-hint" id="matchHint"></div>
+                        </div>
+
                     </div>
-                    <div class="field-hint" id="matchHint"></div>
-                </div>
 
+                    <div class="pw-requirements">
+                        <div class="pw-requirements-title">
+                            <i class="bi bi-shield-lock-fill me-1" style="color:#1a8a6e;"></i>
+                            Syarat Password
+                        </div>
+                        <div class="pw-req-grid">
+                            <div class="pw-req-item" id="req-length">
+                                <span class="pw-req-icon"><i class="bi bi-check"></i></span>
+                                <span>Minimal 8 karakter</span>
+                            </div>
+                            <div class="pw-req-item" id="req-upper">
+                                <span class="pw-req-icon"><i class="bi bi-check"></i></span>
+                                <span>Mengandung huruf besar</span>
+                            </div>
+                            <div class="pw-req-item" id="req-number">
+                                <span class="pw-req-icon"><i class="bi bi-check"></i></span>
+                                <span>Mengandung angka</span>
+                            </div>
+                            <div class="pw-req-item" id="req-special">
+                                <span class="pw-req-icon"><i class="bi bi-check"></i></span>
+                                <span>Mengandung karakter spesial</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
             </div>
 
-            {{-- ── Password Requirements Checklist ── --}}
-            <div class="pw-requirements" id="pwRequirements">
-                <div class="pw-requirements-title">
-                    <i class="bi bi-shield-lock-fill me-1" style="color:#1a8a6e;"></i>
-                    Syarat Password
-                </div>
-                <div class="pw-req-grid">
-                    <div class="pw-req-item" id="req-length">
-                        <span class="pw-req-icon"><i class="bi bi-check"></i></span>
-                        <span>Minimal 8 karakter</span>
-                    </div>
-                    <div class="pw-req-item" id="req-upper">
-                        <span class="pw-req-icon"><i class="bi bi-check"></i></span>
-                        <span>Mengandung huruf besar</span>
-                    </div>
-                    <div class="pw-req-item" id="req-number">
-                        <span class="pw-req-icon"><i class="bi bi-check"></i></span>
-                        <span>Mengandung angka</span>
-                    </div>
-                    <div class="pw-req-item" id="req-special">
-                        <span class="pw-req-icon"><i class="bi bi-check"></i></span>
-                        <span>Mengandung karakter spesial</span>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
         </div>{{-- /edit-col kanan --}}
 
     </div>{{-- /edit-grid --}}
 
-    {{-- ══════════════════════════════════════════════
-         TOMBOL AKSI
-    ══════════════════════════════════════════════ --}}
     <div class="action-bar mt-4">
         <button type="submit" class="btn-simpan" id="btnSimpan">
             <i class="bi bi-floppy2-fill"></i>
@@ -750,7 +610,6 @@
         const file = this.files[0];
         if (!file) return;
 
-        /* Validasi sisi klien: ukuran maks 2 MB */
         if (file.size > 2 * 1024 * 1024) {
             tampilkanToast('Ukuran file melebihi 2 MB.', 'error');
             this.value = '';
@@ -789,15 +648,14 @@
     const strengthLabel = document.getElementById('strengthLabel');
 
     const levels = [
-        { max: 0,  pct: '0%',   bg: '',        label: '' },
-        { max: 1,  pct: '25%',  bg: '#ef4444', label: 'Sangat Lemah' },
-        { max: 2,  pct: '50%',  bg: '#f97316', label: 'Lemah' },
-        { max: 3,  pct: '75%',  bg: '#eab308', label: 'Cukup' },
-        { max: 4,  pct: '100%', bg: '#22c55e', label: 'Kuat' },
+        { pct: '0%',   bg: '',        label: '' },
+        { pct: '25%',  bg: '#ef4444', label: 'Sangat Lemah' },
+        { pct: '50%',  bg: '#f97316', label: 'Lemah' },
+        { pct: '75%',  bg: '#eab308', label: 'Cukup' },
+        { pct: '100%', bg: '#22c55e', label: 'Kuat' },
     ];
 
-    /* ── 3b. Password Requirements Checklist ── */
-    const reqItems = {
+    const reqChecks = {
         'req-length':  val => val.length >= 8,
         'req-upper':   val => /[A-Z]/.test(val),
         'req-number':  val => /[0-9]/.test(val),
@@ -805,24 +663,20 @@
     };
 
     function updateRequirements(val) {
-        Object.entries(reqItems).forEach(([id, test]) => {
+        Object.entries(reqChecks).forEach(([id, test]) => {
             const el = document.getElementById(id);
             if (!el) return;
-            if (test(val)) {
-                el.classList.add('met');
-            } else {
-                el.classList.remove('met');
-            }
+            el.classList.toggle('met', test(val));
         });
     }
 
-        pwInput.addEventListener('input', function () {
+    pwInput.addEventListener('input', function () {
         const val = this.value;
         let score = 0;
-        if (val.length >= 8)           score++;
-        if (/[A-Z]/.test(val))         score++;
-        if (/[0-9]/.test(val))         score++;
-        if (/[^A-Za-z0-9]/.test(val))  score++;
+        if (val.length >= 8)          score++;
+        if (/[A-Z]/.test(val))        score++;
+        if (/[0-9]/.test(val))        score++;
+        if (/[^A-Za-z0-9]/.test(val)) score++;
 
         const lvl = val.length === 0 ? levels[0] : (levels[score] ?? levels[4]);
         strengthBar.style.width      = lvl.pct;
@@ -855,7 +709,7 @@
 
     pwConfirm.addEventListener('input', checkMatch);
 
-    /* ── 5. Guard submit: blok jika password tidak cocok ── */
+    /* ── 5. Guard submit ── */
     document.getElementById('formEditProfile').addEventListener('submit', function (e) {
         if (pwInput.value && pwInput.value !== pwConfirm.value) {
             e.preventDefault();
@@ -864,18 +718,6 @@
         }
     });
 
-    /* ── 6. Label toggle switch ── */
-    const isAktifToggle = document.getElementById('isAktif');
-    const toggleInfo    = document.querySelector('.toggle-info span');
-
-    function updateToggleLabel() {
-        toggleInfo.textContent = isAktifToggle.checked
-            ? 'Admin ini dapat login ke sistem.'
-            : 'Admin ini tidak dapat login ke sistem.';
-    }
-
-    isAktifToggle.addEventListener('change', updateToggleLabel);
-    updateToggleLabel();
 })();
 </script>
 @endpush

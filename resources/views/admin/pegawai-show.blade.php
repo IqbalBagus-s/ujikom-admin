@@ -66,7 +66,7 @@
         height: 96px;
         border-radius: 50%;
         border: 4px solid rgba(255,255,255,0.9);
-        background: rgba(255,255,255,0.15);
+        background: #1e3a5f;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -395,11 +395,12 @@
                 {{-- Foto atau inisial --}}
                 @if($pegawai->foto)
                     <img src="{{ Storage::url($pegawai->foto) }}"
-                         alt="{{ $pegawai->nama_lengkap }}"
-                         class="profile-avatar">
+                        alt="{{ $pegawai->nama_lengkap }}"
+                        class="profile-avatar"
+                        style="margin-top: -3rem;">
                 @else
-                    <div class="profile-avatar-initials">
-                        {{ strtoupper(substr($pegawai->nama_lengkap, 0, 1)) }}
+                    <div class="profile-avatar-initials" style="margin-top: -3rem;">
+                        {{ strtoupper(substr($pegawai->nama_lengkap ?? 'A', 0, 1)) }}
                     </div>
                 @endif
 

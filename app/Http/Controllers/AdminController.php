@@ -111,13 +111,12 @@ class AdminController
         $admin = $this->admin();
 
         $validated = $request->validate([
-            'nama_lengkap'      => 'required|string|max:100',
-            'email'             => "required|email|max:80|unique:admins,email,{$admin->id}",
-            'foto'              => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-            'password'          => 'nullable|string|min:8|confirmed',
+            'nama_lengkap' => 'required|string|max:100',
+            'email'        => "required|email|max:80|unique:admins,email,{$admin->id}",
+            'foto'         => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'password'     => 'nullable|string|min:8|confirmed',
         ]);
 
-        // Handle upload foto
         if ($request->hasFile('foto')) {
             if ($admin->foto) {
                 Storage::disk('public')->delete($admin->foto);
@@ -128,14 +127,13 @@ class AdminController
             unset($validated['foto']);
         }
 
-        // Handle password — hanya update jika diisi
         if (filled($validated['password'])) {
             $validated['password'] = Hash::make($validated['password']);
         } else {
             unset($validated['password']);
         }
 
-        $validated['is_aktif'] = $request->boolean('is_aktif');
+        // is_aktif TIDAK disentuh sama sekali — pertahankan nilai DB
         $admin->update($validated);
 
         return redirect()->route('admin.profile')
@@ -146,9 +144,28 @@ class AdminController
     // PEGAWAI
     // ══════════════════════════════════════════════════════════════
 
-    public function pegawai()
+    public function pegawai(Request $request)
     {
-        $pegawai = Employee::orderBy('nama_lengkap')->paginate(10);
+        $query = Employee::query()->orderBy('nama_lengkap');
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('nama_lengkap', 'like', "%{$search}%")
+                ->orWhere('jabatan', 'like', "%{$search}%")
+                ->orWhere('nip', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status_kepegawaian', $request->status);
+        }
+
+        if ($request->filled('aktif')) {
+            $query->where('is_aktif', (bool) $request->aktif);
+        }
+
+        $pegawai = $query->paginate(10)->withQueryString();
 
         return view('admin.pegawai', compact('pegawai'))
             ->with('admin', $this->admin());
@@ -168,38 +185,82 @@ class AdminController
             ->with('admin', $this->admin());
     }
 
-    public function store(Request $request)
+    /*
+    |--------------------------------------------------------------------------
+    | Aturan validasi terpusat — dipakai store() dan update()
+    |--------------------------------------------------------------------------
+    | Kolom        | Migration          | Rule
+    |--------------|--------------------|---------------------------------
+    | nip          | string NOT NULL    | required (bukan nullable)
+    | agama        | enum NOT NULL      | required
+    | status_pernikahan | enum NOT NULL default('Belum Menikah') | required
+    | pendidikan_terakhir | enum NOT NULL | required
+    |--------------------------------------------------------------------------
+    */
+    private function validationRules(int $ignoreId = 0): array
     {
-        $validated = $request->validate([
-            'nip'                      => 'nullable|string|max:30|unique:employees,nip',
+        $uniqueNip   = $ignoreId ? "unique:employees,nip,{$ignoreId}"   : 'unique:employees,nip';
+        $uniqueKtp   = $ignoreId ? "unique:employees,no_ktp,{$ignoreId}" : 'unique:employees,no_ktp';
+        $uniqueEmail = $ignoreId ? "unique:employees,email,{$ignoreId}"  : 'unique:employees,email';
+
+        return [
+            // ── Identitas ──────────────────────────────────────────────────
+            // nip: NOT NULL di migration → required
+            'nip'                      => "required|string|max:20|{$uniqueNip}",
+
             'nama_lengkap'             => 'required|string|max:100',
-            'tempat_lahir'             => 'required|string|max:60',
+            'tempat_lahir'             => 'required|string|max:50',
             'tanggal_lahir'            => 'required|date|before:today',
             'jenis_kelamin'            => 'required|in:L,P',
-            'agama'                    => 'nullable|string|max:20',
-            'status_pernikahan'        => 'nullable|string|max:30',
-            'no_ktp'                   => 'nullable|digits:16|unique:employees,no_ktp',
+
+            // agama: enum NOT NULL tanpa default → required
+            'agama'                    => 'required|in:Islam,Kristen,Katolik,Hindu,Buddha,Konghucu',
+
+            // status_pernikahan: enum NOT NULL default('Belum Menikah') → required
+            // (default DB tidak otomatis terisi oleh Eloquent jika field dikirim null)
+            'status_pernikahan'        => 'required|in:Belum Menikah,Menikah,Cerai',
+
+            'no_ktp'                   => "nullable|string|max:20|{$uniqueKtp}",
             'no_telpon'                => 'nullable|string|max:20',
-            'email'                    => 'nullable|email|max:80|unique:employees,email',
+            'email'                    => "nullable|email|max:100|{$uniqueEmail}",
             'alamat'                   => 'nullable|string',
-            'pendidikan_terakhir'      => 'nullable|string|max:10',
-            'jurusan'                  => 'nullable|string|max:80',
-            'nama_institusi'           => 'nullable|string|max:100',
+
+            // ── Pendidikan ─────────────────────────────────────────────────
+            // pendidikan_terakhir: enum NOT NULL tanpa default → required
+            'pendidikan_terakhir'      => 'required|in:SD,SMP,SMA/SMK,D1,D2,D3,D4,S1,S2,S3',
+
+            'jurusan'                  => 'nullable|string|max:100',
+            'nama_institusi'           => 'nullable|string|max:150',
             'tahun_lulus'              => 'nullable|integer|min:1970|max:' . date('Y'),
-            'jabatan'                  => 'required|string|max:80',
-            'departemen'               => 'nullable|string|max:80',
-            'divisi'                   => 'nullable|string|max:80',
+
+            // ── Pekerjaan ──────────────────────────────────────────────────
+            'jabatan'                  => 'required|string|max:100',
+            'departemen'               => 'nullable|string|max:100',
+            'divisi'                   => 'nullable|string|max:100',
             'tanggal_masuk'            => 'required|date',
             'status_kepegawaian'       => 'required|in:Tetap,Kontrak,Magang',
             'tanggal_berakhir_kontrak' => 'nullable|date|after:tanggal_masuk',
             'gaji_pokok'               => 'nullable|numeric|min:0',
+
+            // ── Lainnya ────────────────────────────────────────────────────
             'foto'                     => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
             'is_aktif'                 => 'nullable|boolean',
-        ]);
+        ];
+    }
 
-        if ($request->hasFile('foto')) {
-            $validated['foto'] = $request->file('foto')
-                ->store('pegawai/foto', 'public');
+    public function store(Request $request)
+    {
+        $validated = $request->validate($this->validationRules());
+
+        $foto = $request->file('foto');
+        if (
+            $foto !== null &&
+            $foto->getError() === UPLOAD_ERR_OK &&
+            $foto->getSize() > 0
+        ) {
+            $validated['foto'] = $foto->store('pegawai/foto', 'public');
+        } else {
+            unset($validated['foto']);
         }
 
         $validated['is_aktif'] = $request->has('is_aktif');
@@ -226,39 +287,18 @@ class AdminController
     {
         $pegawai = Employee::findOrFail($id);
 
-        $validated = $request->validate([
-            'nip'                      => "nullable|string|max:30|unique:employees,nip,{$id}",
-            'nama_lengkap'             => 'required|string|max:100',
-            'tempat_lahir'             => 'required|string|max:60',
-            'tanggal_lahir'            => 'required|date|before:today',
-            'jenis_kelamin'            => 'required|in:L,P',
-            'agama'                    => 'nullable|string|max:20',
-            'status_pernikahan'        => 'nullable|string|max:30',
-            'no_ktp'                   => "nullable|digits:16|unique:employees,no_ktp,{$id}",
-            'no_telpon'                => 'nullable|string|max:20',
-            'email'                    => "nullable|email|max:80|unique:employees,email,{$id}",
-            'alamat'                   => 'nullable|string',
-            'pendidikan_terakhir'      => 'nullable|string|max:10',
-            'jurusan'                  => 'nullable|string|max:80',
-            'nama_institusi'           => 'nullable|string|max:100',
-            'tahun_lulus'              => 'nullable|integer|min:1970|max:' . date('Y'),
-            'jabatan'                  => 'required|string|max:80',
-            'departemen'               => 'nullable|string|max:80',
-            'divisi'                   => 'nullable|string|max:80',
-            'tanggal_masuk'            => 'required|date',
-            'status_kepegawaian'       => 'required|in:Tetap,Kontrak,Magang',
-            'tanggal_berakhir_kontrak' => 'nullable|date|after:tanggal_masuk',
-            'gaji_pokok'               => 'nullable|numeric|min:0',
-            'foto'                     => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-            'is_aktif'                 => 'nullable|boolean',
-        ]);
+        $validated = $request->validate($this->validationRules($id));
 
-        if ($request->hasFile('foto')) {
+        $foto = $request->file('foto');
+        if (
+            $foto !== null &&
+            $foto->getError() === UPLOAD_ERR_OK &&
+            $foto->getSize() > 0
+        ) {
             if ($pegawai->foto) {
                 Storage::disk('public')->delete($pegawai->foto);
             }
-            $validated['foto'] = $request->file('foto')
-                ->store('pegawai/foto', 'public');
+            $validated['foto'] = $foto->store('pegawai/foto', 'public');
         } else {
             unset($validated['foto']);
         }
